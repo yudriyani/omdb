@@ -33,7 +33,7 @@
   <div id="app">
     <div class="main-wrapper main-wrapper-1">
       <div class="navbar-bg"></div>
-       <nav class="navbar navbar-expand-lg main-navbar">
+      <nav class="navbar navbar-expand-lg main-navbar">
         <form class="form-inline mr-auto">
           <ul class="navbar-nav mr-3">
             <li><a href="#" data-toggle="sidebar" class="nav-link nav-link-lg"><i class="fas fa-bars"></i></a></li>
@@ -41,20 +41,33 @@
           </ul>
         </form>
         <ul class="navbar-nav navbar-right">
-          <li class="dropdown"><a href="#" data-toggle="dropdown" class="nav-link dropdown-toggle nav-link-lg nav-link-user">
-            <img alt="image" src="assets/img/avatar/avatar-1.png" class="rounded-circle mr-1">
-            <div class="dropdown-menu dropdown-menu-right"></div>
-            <div class="d-sm-none d-lg-inline-block">Hi, M.Fadhil Aditya</div></a>
+            <li class="dropdown" class="nav-link dropdown-toggle nav-link-lg nav-link-user">
+                <a href="#" data-toggle="dropdown" class="nav-link dropdown-toggle nav-link-lg nav-link-user">
+                <div class="d-sm-none d-lg-inline-block">
+                <i class="fas fa-globe"></i>
+                {{ app()->getLocale() == 'id' ? 'ID' : 'EN' }}
+                </div>
+            </a>
             <div class="dropdown-menu dropdown-menu-right">
-              <div class="dropdown-title">Logged in 5 min ago</div>
+                <a href="{{ url('lang', 'en') }}" class="dropdown-item">
+                    English
+                </a>
+                <a href="{{ url('lang', 'id') }}" class="dropdown-item">
+                    Bahasa Indonesia
+                </a>
+            </div>
+            </li>
+          <li class="dropdown"><a href="#" data-toggle="dropdown" class="nav-link dropdown-toggle nav-link-lg nav-link-user">
+            <img alt="image" src="{{ asset('assets/img/avatar/avatar-1.png') }}" class="rounded-circle mr-1">
+            <div class="d-sm-none d-lg-inline-block">Haii, Yudri Yani</div></a>
+            <div class="dropdown-menu dropdown-menu-right">
+              <div class="dropdown-title">{{__('messages.Logged in 5 min ago') }}</div>
               <div class="dropdown-divider"></div>
-              
-              <a href="{{ url('/') }}" class="dropdown-item has-icon text-danger">
-                <i class="fas fa-sign-out-alt"></i> Logout
+              <a href="{{ route('signout') }}" class="dropdown-item has-icon text-danger">
+                <i class="fas fa-sign-out-alt"></i> {{__('messages.Logout') }}
               </a>
             </div>
           </li>
         </ul>
       </nav>
-      @include("template.sidebar")
-      
+@include('layout.sidebar')
